@@ -1,4 +1,4 @@
-import { Text, View, StyleSheet, ScrollView } from 'react-native';
+import { Text, View, StyleSheet, ScrollView, Pressable } from 'react-native';
 import { useContext } from 'react';
 
 import { colors } from '../theme';
@@ -9,13 +9,22 @@ import { RecipeContext } from '../contexts/RecipeContext';
 export default function RecipeList({ 
     onSelect,
  }) {
-    const { recipes } = useContext(RecipeContext);
+    const { recipes, selectedCuisine, setSelectedCuisine } = useContext(RecipeContext);
     return (
         <ScrollView contentContainerStyle={styles.content}>
             <View styles={styles.header}>
             <Text style={styles.title }>Recipe List</Text> 
             <Text style={styles.subtitle}>{recipes.length} recipes found</Text>
             </View>
+
+            {selectedCuisine && (
+                <View style={styles.genreFilter}>
+                    <Text style={styles.genreFilterLabel}>Filtered by cuisine:</Text>
+                    <Pressable style={styles.genreChip} onPress={() => setSelectedCuisine(null)}>
+                        <Text style={styles.genreChipText}>{selectedCuisine} X</Text>
+                    </Pressable>
+                </View>
+            )}
             
             {recipes.map((recipe) => (
                 <RecipeCard key={recipe.id} {...recipe} onSelect={() => onSelect(recipe)}/>
