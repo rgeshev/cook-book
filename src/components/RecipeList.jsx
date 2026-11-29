@@ -35,7 +35,7 @@ export default function RecipeList({
 
 const styles = StyleSheet.create({
     content: {
-        paddingTop: 64,
+        paddingTop: 16,
         paddingHorizontal: 16,
         paddingBottom: 32,
     },
