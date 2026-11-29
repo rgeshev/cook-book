@@ -8,7 +8,7 @@ function icon(name) {
   );
 }
 
-export default function TopBar({ title, onBack }) {
+export default function TopBar({ title, onBack, onAdd }) {
   return (
     <Appbar.Header style={{ backgroundColor: colors.card }}>
       {onBack ? (
@@ -22,6 +22,7 @@ export default function TopBar({ title, onBack }) {
       )}
       <Appbar.Content title={title} titleStyle={{ color: colors.text }} />
       <Appbar.Action icon={icon('magnify')} color={colors.text} onPress={() => {}} />
+      <Appbar.Action icon={icon('plus')} color={colors.text} onPress={onAdd} />
     </Appbar.Header>
   );
 }

@@ -10,7 +10,9 @@ export default function RecipeList({
     onSelect,
  }) {
     const { recipes, selectedCuisine, setSelectedCuisine } = useContext(RecipeContext);
+
     return (
+        <View style={styles.screen}>
         <ScrollView contentContainerStyle={styles.content}>
             <View styles={styles.header}>
             <Text style={styles.title }>Recipe List</Text> 
@@ -30,10 +32,14 @@ export default function RecipeList({
                 <RecipeCard key={recipe.id} {...recipe} onSelect={() => onSelect(recipe)}/>
             ))}
         </ScrollView>
+        </View>
     );
 }
 
 const styles = StyleSheet.create({
+    screen: {
+        flex: 1,
+    },
     content: {
         paddingTop: 16,
         paddingHorizontal: 16,
