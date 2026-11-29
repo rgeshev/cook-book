@@ -1,13 +1,15 @@
 import { Text, View, StyleSheet, ScrollView } from 'react-native';
+import { useContext } from 'react';
 
 import { colors } from '../theme';
 
 import RecipeCard from './RecipeCard';
+import { RecipeContext } from '../contexts/RecipeContext';
 
 export default function RecipeList({ 
-    recipes,
     onSelect,
  }) {
+    const { recipes } = useContext(RecipeContext);
     return (
         <ScrollView contentContainerStyle={styles.content}>
             <View styles={styles.header}>

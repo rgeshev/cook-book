@@ -1,8 +1,7 @@
 import { Text, View, StatusBar } from 'react-native';
 import RecipeDetails from './components/RecipeDetails';
 import { useState } from 'react';
-
-import data from '../data.json';
+import { RecipeProvider } from './contexts/RecipeContext';
 import { colors } from './theme';
 
 import RecipeList from './components/RecipeList';
@@ -19,15 +18,17 @@ export default function App() {
   }
 
   return (
+    <RecipeProvider>
     <View style={{ backgroundColor: colors.background,  flex: 1 }}>
       <StatusBar barStyle="light-content" />
 
       {selectedRecipe
       ?  <RecipeDetails recipe={selectedRecipe} onBack={backHandler} />
-      : <RecipeList recipes={data.recipes} onSelect={selectRecipeHandler}/> 
+      : <RecipeList onSelect={selectRecipeHandler}/> 
       }
       
     </View>
+    </RecipeProvider>
   );
 }
 

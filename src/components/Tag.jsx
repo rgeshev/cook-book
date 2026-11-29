@@ -1,15 +1,27 @@
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet, Pressable } from 'react-native';
 import { colors } from '../theme';
+import { useContext } from 'react';
+import { RecipeContext } from '../contexts/RecipeContext';
 
 export default function Tags({ cuisine }) {
+  const { selectedCuisine, setSelectedCuisine } = useContext(RecipeContext);
     const tags = cuisine.split(', ').map((tag) => tag.trim());
+
+  const pressHandler = (name) => {
+    setSelectedCuisine(name === selectedCuisine ? null : name);
+  };
+
   return (
     <View style={styles.row}>
-      {tags.map((name, index) => 
-        <View style={styles.tag} key={index}>
-            <Text style={styles.text}>{name}</Text>
-        </View>
-       )}
+      {tags.map((name, index) => (
+        <Pressable
+          style={[styles.tag, selectedCuisine === name && styles.tagActive]}
+          key={index}
+          onPress={() => pressHandler(name)}
+        >
+            <Text style={[styles.text, selectedCuisine === name && styles.textActive]}>{name}</Text>
+        </Pressable>
+       ))}
     </View>
   );
 }
