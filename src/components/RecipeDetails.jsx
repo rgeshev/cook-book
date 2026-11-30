@@ -9,7 +9,11 @@ export default function RecipeDetails({
 }) {
     return (
         <ScrollView contentContainerStyle={styles.content}>
-           <Image source={{ uri: recipe.imageUrl }} style={styles.poster} /> 
+           {recipe.imageUrl ? (
+               <Image source={{ uri: recipe.imageUrl }} style={styles.poster} />
+           ) : (
+               <View style={[styles.poster, styles.posterPlaceholder]} />
+           )} 
 
            <Text style={styles.title}>{recipe.title}</Text>
            <Text style={styles.meta}>{recipe.chef} - prep: {formatDuration(recipe.durationMinutes)} minutes</Text>
@@ -59,6 +63,9 @@ const styles = StyleSheet.create({
         height: 330,
         borderRadius: 16,
         marginBottom: 24,
+    },
+    posterPlaceholder: {
+        backgroundColor: colors.border,
     },
     title: {
         color: colors.text,

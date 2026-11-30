@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 import { Button, Modal, Portal, Text, TextInput } from 'react-native-paper';
 import { colors } from '../theme';
+import { RecipeContext } from '../contexts/RecipeContext';
 
 const emptyForm = {
   title: '',
@@ -18,12 +19,36 @@ const emptyForm = {
   imageUrl: '',
 };
 
-const DEFAULT_IMAGE =
-  'https://images.unsplash.com/photo-1495521821757-a1efb6729352?w=800&q=80';
-
-export default function AddRecipeModal({ visible, onClose, onSave }) {
+export default function AddRecipeModal() {
+  const {
+    showCreateRecipe,
+    handleDismiss,
+    addRecipe,
+    selectedRecipe,
+  } = useContext(RecipeContext);
   const [form, setForm] = useState(emptyForm);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    if (!showCreateRecipe) {
+      return;
+    }
+
+    if (selectedRecipe) {
+      setForm({
+        title: selectedRecipe.title ?? '',
+        chef: selectedRecipe.chef ?? '',
+        cuisine: selectedRecipe.cuisine ?? '',
+        durationMinutes: String(selectedRecipe.durationMinutes ?? ''),
+        caloriesPerServing: String(selectedRecipe.caloriesPerServing ?? ''),
+        imageUrl: selectedRecipe.imageUrl ?? '',
+      });
+      return;
+    }
+
+    setForm(emptyForm);
+    setError('');
+  }, [showCreateRecipe, selectedRecipe]);
 
   const updateField = (key, value) => {
     setForm((current) => ({ ...current, [key]: value }));
@@ -32,7 +57,7 @@ export default function AddRecipeModal({ visible, onClose, onSave }) {
   const close = () => {
     setForm(emptyForm);
     setError('');
-    onClose();
+    handleDismiss();
   };
 
   const save = () => {
@@ -41,24 +66,24 @@ export default function AddRecipeModal({ visible, onClose, onSave }) {
       return;
     }
 
-    onSave({
+    addRecipe({
       title: form.title.trim(),
       chef: form.chef.trim() || 'Unknown chef',
       cuisine: form.cuisine.trim() || 'Other',
       durationMinutes: Number(form.durationMinutes) || 0,
       caloriesPerServing: Number(form.caloriesPerServing) || 0,
-      imageUrl: form.imageUrl.trim() || DEFAULT_IMAGE,
+      imageUrl: form.imageUrl.trim(),
     });
 
     setForm(emptyForm);
     setError('');
-    onClose();
+    handleDismiss();
   };
 
   return (
     <Portal>
       <Modal
-        visible={visible}
+        visible={showCreateRecipe}
         onDismiss={close}
         contentContainerStyle={styles.modal}
       >
@@ -66,7 +91,7 @@ export default function AddRecipeModal({ visible, onClose, onSave }) {
           behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         >
           <ScrollView keyboardShouldPersistTaps="handled">
-            <Text style={styles.heading}>Add recipe</Text>
+            <Text style={styles.heading}>{selectedRecipe ? 'Edit recipe' : 'Add recipe'}</Text>
 
             <TextInput
               label="Title"

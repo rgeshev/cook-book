@@ -16,7 +16,11 @@ export default function RecipeCard({
 }) {
     return (
         <Pressable style={styles.card} onPress={onSelect}>
-            <Image source={{ uri: imageUrl }} style={styles.poster} />
+            {imageUrl ? (
+                <Image source={{ uri: imageUrl }} style={styles.poster} />
+            ) : (
+                <View style={[styles.poster, styles.posterPlaceholder]} />
+            )}
 
             < View style={styles.info}>
                 <View style={styles.titleRow}>
@@ -42,6 +46,9 @@ const styles = StyleSheet.create({
         width: 90,
         height: 135,
         borderRadius: 10,
+    },
+    posterPlaceholder: {
+        backgroundColor: colors.border,
     },
     title: {
         fontSize: 20,

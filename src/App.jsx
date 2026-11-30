@@ -17,39 +17,38 @@ import AddRecipeModal from './components/AddRecipeModal';
 const tabTitles = ['Cook Book', 'Favorites', 'Profile'];
 
 function AppContent() {
-  const { addRecipe } = useContext(RecipeContext);
-  const [selectedRecipe, setSelectedRecipe] = useState(null);
+  const { openCreateRecipeHandler } = useContext(RecipeContext);
+  const [viewingRecipe, setViewingRecipe] = useState(null);
   const [tabIndex, setTabIndex] = useState(0);
-  const [modalVisible, setModalVisible] = useState(false);
 
   const selectRecipeHandler = (recipe) => {
-    setSelectedRecipe(recipe);
+    setViewingRecipe(recipe);
   }
 
   const backHandler = () => {
-    setSelectedRecipe(null)
+    setViewingRecipe(null)
   }
 
   const tabChangeHandler = (index) => {
     setTabIndex(index);
-    setSelectedRecipe(null);
+    setViewingRecipe(null);
   }
 
-  const topTitle = selectedRecipe ? selectedRecipe.title : tabTitles[tabIndex];
+  const topTitle = viewingRecipe ? viewingRecipe.title : tabTitles[tabIndex];
 
   return (
     <View style={{ backgroundColor: colors.background,  flex: 1 }}>
       <StatusBar barStyle="light-content" />
       <TopBar
         title={topTitle}
-        onBack={selectedRecipe ? backHandler : undefined}
-        onAdd={() => setModalVisible(true)}
+        onBack={viewingRecipe ? backHandler : undefined}
+        onAdd={openCreateRecipeHandler}
       />
 
       <View style={{ flex: 1 }}>
         {tabIndex === 0 && (
-          selectedRecipe
-            ? <RecipeDetails recipe={selectedRecipe} />
+          viewingRecipe
+            ? <RecipeDetails recipe={viewingRecipe} />
             : <RecipeList onSelect={selectRecipeHandler} />
         )}
         {tabIndex === 1 && <PlaceholderScreen title="Favorites" />}
@@ -57,11 +56,7 @@ function AppContent() {
       </View>
 
       <BottomBar index={tabIndex} onIndexChange={tabChangeHandler} />
-      <AddRecipeModal
-        visible={modalVisible}
-        onClose={() => setModalVisible(false)}
-        onSave={addRecipe}
-      />
+      <AddRecipeModal />
     </View>
   );
 }
