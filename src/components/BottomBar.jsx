@@ -1,5 +1,8 @@
-import { BottomNavigation } from 'react-native-paper';
+import { useContext } from 'react';
+import { View } from 'react-native';
+import { Appbar, BottomNavigation } from 'react-native-paper';
 import { colors } from '../theme';
+import { RecipeContext } from '../contexts/RecipeContext';
 
 const routes = [
   {
@@ -23,18 +26,39 @@ const routes = [
 ];
 
 export default function BottomBar({ index, onIndexChange }) {
+  const { switchMode, mode } = useContext(RecipeContext);
+
   return (
-    <BottomNavigation.Bar
-      navigationState={{ index, routes }}
-      onTabPress={({ route }) => {
-        const newIndex = routes.findIndex((item) => item.key === route.key);
-        if (newIndex !== -1) {
-          onIndexChange(newIndex);
-        }
-      }}
-      style={{ backgroundColor: colors.card }}
-      activeColor={colors.accent}
-      inactiveColor={colors.textMuted}
-    />
+    <View>
+      <Appbar style={{ backgroundColor: colors.card, justifyContent: 'space-around' }}>
+        <Appbar.Action
+          color={mode === 'view' ? 'green' : colors.textMuted}
+          icon="view-list"
+          onPress={() => switchMode('view')}
+        />
+        <Appbar.Action
+          color={mode === 'edit' ? '#5B8DEF' : colors.textMuted}
+          icon="pencil"
+          onPress={() => switchMode('edit')}
+        />
+        <Appbar.Action
+          color={mode === 'delete' ? 'red' : colors.textMuted}
+          icon="delete"
+          onPress={() => switchMode('delete')}
+        />
+      </Appbar>
+      <BottomNavigation.Bar
+        navigationState={{ index, routes }}
+        onTabPress={({ route }) => {
+          const newIndex = routes.findIndex((item) => item.key === route.key);
+          if (newIndex !== -1) {
+            onIndexChange(newIndex);
+          }
+        }}
+        style={{ backgroundColor: colors.card }}
+        activeColor={colors.accent}
+        inactiveColor={colors.textMuted}
+      />
+    </View>
   );
 }

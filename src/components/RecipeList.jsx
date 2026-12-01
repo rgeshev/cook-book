@@ -9,7 +9,34 @@ import { RecipeContext } from '../contexts/RecipeContext';
 export default function RecipeList({ 
     onSelect,
  }) {
-    const { recipes, selectedCuisine, setSelectedCuisine } = useContext(RecipeContext);
+    const { recipes, selectedCuisine, setSelectedCuisine, mode, deleteRecipe, editRecipe } = useContext(RecipeContext);
+
+    const onPressHandler = (recipe) => {
+        switch (mode) {
+            case 'view':
+                onSelect(recipe);
+                break;
+            case 'edit':
+                editRecipe(recipe.id);
+                break;
+            case 'delete':
+                deleteRecipe(recipe.id);
+                break;
+            default:
+                break;
+        }
+    };
+
+    const getRecipeIconName = (mode) => {
+        switch (mode) {
+            case 'edit':
+                return 'pencil';
+            case 'delete':
+                return 'delete';
+            default:
+                return 'chevron-right';
+        }
+    };
 
     return (
         <View style={styles.screen}>
@@ -29,7 +56,12 @@ export default function RecipeList({
             )}
             
             {recipes.map((recipe) => (
-                <RecipeCard key={recipe.id} {...recipe} onSelect={() => onSelect(recipe)}/>
+                <RecipeCard
+                    key={recipe.id}
+                    {...recipe}
+                    onSelect={() => onPressHandler(recipe)}
+                    iconName={getRecipeIconName(mode)}
+                />
             ))}
         </ScrollView>
         </View>

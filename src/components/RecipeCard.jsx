@@ -1,4 +1,5 @@
 import { Text, View, StyleSheet, Image, Pressable } from 'react-native';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { colors } from '../theme';
 import { formatDuration } from '../utils/dateTimeUtils';
 import Tag from './Tag';
@@ -13,6 +14,7 @@ export default function RecipeCard({
     durationMinutes,
     servings,
     onSelect,
+    iconName,
 }) {
     return (
         <Pressable style={styles.card} onPress={onSelect}>
@@ -25,6 +27,13 @@ export default function RecipeCard({
             < View style={styles.info}>
                 <View style={styles.titleRow}>
                     <Text style={styles.title}>{title}</Text>
+                    {iconName ? (
+                        <MaterialCommunityIcons
+                            name={iconName}
+                            size={22}
+                            color={iconName === 'delete' ? colors.favorite : colors.textMuted}
+                        />
+                    ) : null}
                 </View>
                 <Text style={styles.subtitle}>{chef} - prep: {formatDuration(durationMinutes)} minutes</Text>
                 <Text style={styles.calories}>{caloriesPerServing} calories per serving</Text>
@@ -50,10 +59,16 @@ const styles = StyleSheet.create({
     posterPlaceholder: {
         backgroundColor: colors.border,
     },
+    info: {
+        flex: 1,
+        marginLeft: 12,
+    },
     title: {
         fontSize: 20,
         fontWeight: 'bold',
         color: colors.text,
+        flex: 1,
+        marginRight: 8,
     },
     titleRow: {
         flexDirection: 'row',
