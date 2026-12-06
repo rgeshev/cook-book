@@ -3,17 +3,26 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router, useLocalSearchParams, useNavigation } from 'expo-router';
 import { RecipeContext } from '../../../contexts/RecipeContext';
 import RecipeCard from '../../../components/RecipeCard';
+import DataStatus from '../../../components/DataStatus';
 import { colors } from '../../../theme';
 
 export default function UserProfileScreen() {
   const { userId } = useLocalSearchParams();
-  const { allRecipes } = useContext(RecipeContext);
+  const { allRecipes, isLoading, error, refreshRecipes } = useContext(RecipeContext);
   const navigation = useNavigation();
   const chefRecipes = allRecipes.filter((recipe) => recipe.chef === userId);
 
   useEffect(() => {
     navigation.setOptions({ title: userId ? String(userId) : 'Chef' });
   }, [navigation, userId]);
+
+  if (isLoading && allRecipes.length === 0) {
+    return <DataStatus isLoading />;
+  }
+
+  if (error && allRecipes.length === 0) {
+    return <DataStatus error={error} onRetry={refreshRecipes} />;
+  }
 
   return (
     <ScrollView contentContainerStyle={styles.content}>

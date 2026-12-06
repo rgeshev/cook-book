@@ -22,6 +22,7 @@ const emptyForm = {
 export default function RecipeForm({ heading, initialRecipe, onSubmit }) {
   const [form, setForm] = useState(emptyForm);
   const [error, setError] = useState('');
+  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     if (!initialRecipe) {
@@ -45,20 +46,33 @@ export default function RecipeForm({ heading, initialRecipe, onSubmit }) {
     setForm((current) => ({ ...current, [key]: value }));
   };
 
-  const save = () => {
+  const save = async () => {
     if (!form.title.trim()) {
       setError('Title is required.');
       return;
     }
 
-    onSubmit({
-      title: form.title.trim(),
-      chef: form.chef.trim() || 'Unknown chef',
-      cuisine: form.cuisine.trim() || 'Other',
-      durationMinutes: Number(form.durationMinutes) || 0,
-      caloriesPerServing: Number(form.caloriesPerServing) || 0,
-      imageUrl: form.imageUrl.trim(),
-    });
+    setSaving(true);
+    setError('');
+
+    try {
+      await onSubmit({
+        title: form.title.trim(),
+        chef: form.chef.trim() || 'Unknown chef',
+        cuisine: form.cuisine.trim() || 'Other',
+        durationMinutes: Number(form.durationMinutes) || 0,
+        caloriesPerServing: Number(form.caloriesPerServing) || 0,
+        imageUrl: form.imageUrl.trim(),
+      });
+    } catch (submitError) {
+      setError(
+        submitError instanceof Error
+          ? submitError.message
+          : 'Could not save this recipe.'
+      );
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
@@ -145,6 +159,8 @@ export default function RecipeForm({ heading, initialRecipe, onSubmit }) {
           <Button
             mode="contained"
             onPress={save}
+            loading={saving}
+            disabled={saving}
             buttonColor={colors.accent}
             textColor={colors.background}
           >

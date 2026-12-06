@@ -7,7 +7,8 @@
       "chef": "Gennaro Contaldo",
       "cuisine": "Italian, Pasta",
       "durationMinutes": 25,
-      "imageUrl": "https://images.unsplash.com/photo-1612874742237-6526221588e3?w=800&q=80"
+      "imageUrl": "https://images.unsplash.com/photo-1612874742237-6526221588e3?w=800&q=80",
+      "favorite": false
     },
     {
       "id": 2,
@@ -16,7 +17,8 @@
       "chef": "Madhur Jaffrey",
       "cuisine": "Indian, Curry",
       "durationMinutes": 50,
-      "imageUrl": "https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=800&q=80"
+      "imageUrl": "https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=800&q=80",
+      "favorite": false
     },
     {
       "id": 3,
@@ -25,7 +27,8 @@
       "chef": "Rick Bayless",
       "cuisine": "Mexican, Street Food",
       "durationMinutes": 30,
-      "imageUrl": "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=800&q=80"
+      "imageUrl": "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=800&q=80",
+      "favorite": false
     },
     {
       "id": 4,
@@ -34,7 +37,8 @@
       "chef": "Diane Kochilas",
       "cuisine": "Greek, Salad",
       "durationMinutes": 15,
-      "imageUrl": "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=800&q=80"
+      "imageUrl": "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=800&q=80",
+      "favorite": false
     },
     {
       "id": 5,
@@ -43,7 +47,8 @@
       "chef": "Jet Tila",
       "cuisine": "Thai, Noodles",
       "durationMinutes": 35,
-      "imageUrl": "https://images.unsplash.com/photo-1559314809-0d155014e29e?w=800&q=80"
+      "imageUrl": "https://images.unsplash.com/photo-1559314809-0d155014e29e?w=800&q=80",
+      "favorite": false
     },
     {
       "id": 6,
@@ -52,7 +57,8 @@
       "chef": "Julia Child",
       "cuisine": "French, Soup",
       "durationMinutes": 75,
-      "imageUrl": "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800&q=80"
+      "imageUrl": "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800&q=80",
+      "favorite": false
     },
     {
       "id": 7,
@@ -61,7 +67,8 @@
       "chef": "Alison Roman",
       "cuisine": "American, Breakfast",
       "durationMinutes": 10,
-      "imageUrl": "https://images.unsplash.com/photo-1541519227354-08fa9d6d2f32?w=800&q=80"
+      "imageUrl": "https://images.unsplash.com/photo-1541519227354-08fa9d6d2f32?w=800&q=80",
+      "favorite": false
     },
     {
       "id": 8,
@@ -70,7 +77,8 @@
       "chef": "Masaharu Morimoto",
       "cuisine": "Japanese, Seafood",
       "durationMinutes": 45,
-      "imageUrl": "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=800&q=80"
+      "imageUrl": "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=800&q=80",
+      "favorite": false
     },
     {
       "id": 9,
@@ -79,7 +87,8 @@
       "chef": "Ruth Wakefield",
       "cuisine": "American, Dessert",
       "durationMinutes": 40,
-      "imageUrl": "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=800&q=80"
+      "imageUrl": "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=800&q=80",
+      "favorite": false
     },
     {
       "id": 10,
@@ -88,7 +97,8 @@
       "chef": "Yotam Ottolenghi",
       "cuisine": "Middle Eastern, Breakfast",
       "durationMinutes": 35,
-      "imageUrl": "https://images.unsplash.com/photo-1590412200988-a436970781fa?w=800&q=80"
+      "imageUrl": "https://images.unsplash.com/photo-1590412200988-a436970781fa?w=800&q=80",
+      "favorite": false
     }
   ]
 }

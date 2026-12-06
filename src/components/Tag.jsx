@@ -5,7 +5,10 @@ import { RecipeContext } from '../contexts/RecipeContext';
 
 export default function Tags({ cuisine }) {
   const { selectedCuisine, setSelectedCuisine } = useContext(RecipeContext);
-    const tags = cuisine.split(', ').map((tag) => tag.trim());
+    const tags = String(cuisine ?? '')
+      .split(',')
+      .map((tag) => tag.trim())
+      .filter(Boolean);
 
   const pressHandler = (name) => {
     setSelectedCuisine(name === selectedCuisine ? null : name);

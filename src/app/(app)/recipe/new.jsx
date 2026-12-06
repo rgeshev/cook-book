@@ -6,8 +6,8 @@ import RecipeForm from '../../../components/RecipeForm';
 export default function NewRecipeScreen() {
   const { addRecipe } = useContext(RecipeContext);
 
-  const save = (data) => {
-    const created = addRecipe(data);
+  const save = async (data) => {
+    const created = await addRecipe(data);
     router.replace({
       pathname: '/recipe/[id]',
       params: { id: String(created.id) },

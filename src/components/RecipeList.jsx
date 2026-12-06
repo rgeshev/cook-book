@@ -1,4 +1,4 @@
-import { Text, View, StyleSheet, ScrollView, Pressable } from 'react-native';
+import { Text, View, StyleSheet, ScrollView, Pressable, RefreshControl, Alert } from 'react-native';
 import { useContext } from 'react';
 import { router } from 'expo-router';
 
@@ -6,12 +6,24 @@ import { colors } from '../theme';
 
 import RecipeCard from './RecipeCard';
 import ModeBar from './ModeBar';
+import DataStatus, { ErrorBanner } from './DataStatus';
 import { RecipeContext } from '../contexts/RecipeContext';
 
 export default function RecipeList({
     favoritesOnly = false,
  }) {
-    const { recipes, selectedCuisine, setSelectedCuisine, mode, deleteRecipe } = useContext(RecipeContext);
+    const {
+        recipes,
+        allRecipes,
+        selectedCuisine,
+        setSelectedCuisine,
+        mode,
+        deleteRecipe,
+        refreshRecipes,
+        isLoading,
+        isRefreshing,
+        error,
+    } = useContext(RecipeContext);
     const displayedRecipes = favoritesOnly
         ? recipes.filter((recipe) => recipe.favorite)
         : recipes;
@@ -23,7 +35,7 @@ export default function RecipeList({
         });
     };
 
-    const onPressHandler = (recipe) => {
+    const onPressHandler = async (recipe) => {
         if (favoritesOnly) {
             openRecipe(recipe);
             return;
@@ -40,7 +52,16 @@ export default function RecipeList({
                 });
                 break;
             case 'delete':
-                deleteRecipe(recipe.id);
+                try {
+                    await deleteRecipe(recipe.id);
+                } catch (deleteError) {
+                    Alert.alert(
+                        'Could not delete recipe',
+                        deleteError instanceof Error
+                            ? deleteError.message
+                            : 'Please try again.'
+                    );
+                }
                 break;
             default:
                 break;
@@ -58,13 +79,33 @@ export default function RecipeList({
         }
     };
 
+    if (isLoading && allRecipes.length === 0) {
+        return <DataStatus isLoading />;
+    }
+
+    if (error && allRecipes.length === 0) {
+        return <DataStatus error={error} onRetry={refreshRecipes} />;
+    }
+
     return (
         <View style={styles.screen}>
-        <ScrollView contentContainerStyle={styles.content}>
+        <ScrollView
+            contentContainerStyle={styles.content}
+            refreshControl={
+                <RefreshControl
+                    refreshing={isRefreshing}
+                    onRefresh={refreshRecipes}
+                    tintColor={colors.accent}
+                    colors={[colors.accent]}
+                />
+            }
+        >
             <View style={styles.header}>
             <Text style={styles.title }>{favoritesOnly ? 'Favorites' : 'Recipe List'}</Text> 
             <Text style={styles.subtitle}>{displayedRecipes.length} recipes found</Text>
             </View>
+
+            <ErrorBanner message={error} onRetry={refreshRecipes} />
 
             {selectedCuisine && (
                 <View style={styles.genreFilter}>
@@ -103,6 +144,7 @@ const styles = StyleSheet.create({
         paddingTop: 16,
         paddingHorizontal: 16,
         paddingBottom: 32,
+        flexGrow: 1,
     },
     header: {
         marginBottom: 16,
