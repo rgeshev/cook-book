@@ -1,6 +1,10 @@
-import { Stack } from 'expo-router';
+import { Stack, router } from 'expo-router';
 import { colors } from '../../theme';
-import { HeaderBackButton } from '../../components/HeaderButton';
+import { HeaderIconButton } from '../../components/HeaderButton';
+
+export const unstable_settings = {
+  anchor: 'login',
+};
 
 export default function AuthLayout() {
   return (
@@ -11,11 +15,21 @@ export default function AuthLayout() {
         headerTitleStyle: { color: colors.text, fontWeight: 'bold' },
         headerShadowVisible: false,
         contentStyle: { backgroundColor: colors.background },
-        headerLeft: () => <HeaderBackButton />,
       }}
     >
-      <Stack.Screen name="login" options={{ title: 'Sign in' }} />
-      <Stack.Screen name="register" options={{ title: 'Create account' }} />
+      <Stack.Screen
+        name="login"
+        options={{ title: 'Sign in', headerBackVisible: false }}
+      />
+      <Stack.Screen
+        name="register"
+        options={{
+          title: 'Create account',
+          headerLeft: () => (
+            <HeaderIconButton name="arrow-left" onPress={() => router.replace('/login')} />
+          ),
+        }}
+      />
     </Stack>
   );
 }
