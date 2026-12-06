@@ -1,23 +1,43 @@
 import { Text, View, StyleSheet, ScrollView, Pressable } from 'react-native';
 import { useContext } from 'react';
+import { router } from 'expo-router';
 
 import { colors } from '../theme';
 
 import RecipeCard from './RecipeCard';
+import ModeBar from './ModeBar';
 import { RecipeContext } from '../contexts/RecipeContext';
 
-export default function RecipeList({ 
-    onSelect,
+export default function RecipeList({
+    favoritesOnly = false,
  }) {
-    const { recipes, selectedCuisine, setSelectedCuisine, mode, deleteRecipe, editRecipe } = useContext(RecipeContext);
+    const { recipes, selectedCuisine, setSelectedCuisine, mode, deleteRecipe } = useContext(RecipeContext);
+    const displayedRecipes = favoritesOnly
+        ? recipes.filter((recipe) => recipe.favorite)
+        : recipes;
+
+    const openRecipe = (recipe) => {
+        router.push({
+            pathname: '/recipe/[id]',
+            params: { id: String(recipe.id) },
+        });
+    };
 
     const onPressHandler = (recipe) => {
+        if (favoritesOnly) {
+            openRecipe(recipe);
+            return;
+        }
+
         switch (mode) {
             case 'view':
-                onSelect(recipe);
+                openRecipe(recipe);
                 break;
             case 'edit':
-                editRecipe(recipe.id);
+                router.push({
+                    pathname: '/recipe/edit/[id]',
+                    params: { id: String(recipe.id) },
+                });
                 break;
             case 'delete':
                 deleteRecipe(recipe.id);
@@ -41,9 +61,9 @@ export default function RecipeList({
     return (
         <View style={styles.screen}>
         <ScrollView contentContainerStyle={styles.content}>
-            <View styles={styles.header}>
-            <Text style={styles.title }>Recipe List</Text> 
-            <Text style={styles.subtitle}>{recipes.length} recipes found</Text>
+            <View style={styles.header}>
+            <Text style={styles.title }>{favoritesOnly ? 'Favorites' : 'Recipe List'}</Text> 
+            <Text style={styles.subtitle}>{displayedRecipes.length} recipes found</Text>
             </View>
 
             {selectedCuisine && (
@@ -55,15 +75,22 @@ export default function RecipeList({
                 </View>
             )}
             
-            {recipes.map((recipe) => (
-                <RecipeCard
-                    key={recipe.id}
-                    {...recipe}
-                    onSelect={() => onPressHandler(recipe)}
-                    iconName={getRecipeIconName(mode)}
-                />
-            ))}
+            {displayedRecipes.length === 0 ? (
+                <Text style={styles.empty}>
+                    {favoritesOnly ? 'No favorite recipes yet.' : 'No recipes found.'}
+                </Text>
+            ) : (
+                displayedRecipes.map((recipe) => (
+                    <RecipeCard
+                        key={recipe.id}
+                        {...recipe}
+                        onSelect={() => onPressHandler(recipe)}
+                        iconName={getRecipeIconName(favoritesOnly ? 'view' : mode)}
+                    />
+                ))
+            )}
         </ScrollView>
+        {favoritesOnly ? null : <ModeBar />}
         </View>
     );
 }

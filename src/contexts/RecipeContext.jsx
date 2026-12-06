@@ -4,39 +4,25 @@ import data from '../../data.json';
 
 export const RecipeContext = createContext({
     recipes: [],
+    allRecipes: [],
     selectedCuisine: null,
     setSelectedCuisine: () => {},
-    showCreateRecipe: false,
-    handleDismiss: () => {},
-    openCreateRecipeHandler: () => {},
     addRecipe: (recipe) => {},
+    updateRecipe: (id, recipe) => {},
     toggleFavorite: (id) => {},
     deleteRecipe: (id) => {},
+    getRecipeById: (id) => null,
     mode: 'view',
     /**
      * @param {"view"|"edit"|"delete"} mode
      */
     switchMode: (mode = 'view') => {},
-    editRecipe: (id) => {},
-    selectedRecipe: null,
 });
 
 export function RecipeProvider({ children }) {
     const [recipes, setRecipes] = useState(data.recipes);
     const [selectedCuisine, setSelectedCuisine] = useState(null);
-    const [showCreateRecipe, setShowCreateRecipe] = useState(false);
     const [mode, setMode] = useState('view');
-    const [selectedRecipe, setSelectedRecipe] = useState(null);
-
-    const handleDismiss = () => {
-        setShowCreateRecipe(false);
-        setSelectedRecipe(null);
-    };
-
-    const openCreateRecipeHandler = () => {
-        setSelectedRecipe(null);
-        setShowCreateRecipe(true);
-    };
 
     const toggleFavorite = (id) => {
         setRecipes((prevRecipes) =>
@@ -47,16 +33,6 @@ export function RecipeProvider({ children }) {
     };
 
     const addRecipe = (recipe) => {
-        if (selectedRecipe) {
-            setRecipes((prevRecipes) =>
-                prevRecipes.map((item) =>
-                    item.id === selectedRecipe.id ? { ...item, ...recipe } : item
-                )
-            );
-            setSelectedRecipe(null);
-            return;
-        }
-
         const newRecipe = {
             ...recipe,
             id: uuid.v4(),
@@ -64,15 +40,27 @@ export function RecipeProvider({ children }) {
         };
 
         setRecipes((prevRecipes) => [newRecipe, ...prevRecipes]);
+        return newRecipe;
+    };
+
+    const updateRecipe = (id, recipe) => {
+        setRecipes((prevRecipes) =>
+            prevRecipes.map((item) =>
+                String(item.id) === String(id) ? { ...item, ...recipe } : item
+            )
+        );
     };
 
     const deleteRecipe = (id) => {
         setRecipes((prevRecipes) => prevRecipes.filter((recipe) => recipe.id !== id));
     };
 
-    const editRecipe = (id) => {
-        setSelectedRecipe(recipes.find((recipe) => recipe.id === id));
-        setShowCreateRecipe(true);
+    const getRecipeById = (id) => {
+        if (id == null) {
+            return null;
+        }
+
+        return recipes.find((recipe) => String(recipe.id) === String(id)) ?? null;
     };
 
     const switchMode = (newMode = 'view') => {
@@ -91,18 +79,16 @@ export function RecipeProvider({ children }) {
 
     const value = {
         recipes: visibleRecipes,
+        allRecipes: recipes,
         selectedCuisine,
         setSelectedCuisine,
-        showCreateRecipe,
-        handleDismiss,
-        openCreateRecipeHandler,
         addRecipe,
+        updateRecipe,
         toggleFavorite,
         deleteRecipe,
+        getRecipeById,
         mode,
         switchMode,
-        editRecipe,
-        selectedRecipe,
     };
 
     return (

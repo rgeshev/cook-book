@@ -1,4 +1,5 @@
-import { StyleSheet, View, Image, Text, ScrollView } from 'react-native';
+import { StyleSheet, View, Image, Text, ScrollView, Pressable } from 'react-native';
+import { Link } from 'expo-router';
 import { colors } from '../theme';
 import { formatDuration } from '../utils/dateTimeUtils';
 import Tags from './Tag';
@@ -16,7 +17,14 @@ export default function RecipeDetails({
            )} 
 
            <Text style={styles.title}>{recipe.title}</Text>
-           <Text style={styles.meta}>{recipe.chef} - prep: {formatDuration(recipe.durationMinutes)} minutes</Text>
+           <Link
+               href={{ pathname: '/users/[userId]', params: { userId: recipe.chef } }}
+               asChild
+           >
+               <Pressable>
+                   <Text style={styles.meta}>{recipe.chef} - prep: {formatDuration(recipe.durationMinutes)} minutes</Text>
+               </Pressable>
+           </Link>
 
            <View style={styles.genres}>
            <Tags 
