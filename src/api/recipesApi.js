@@ -1,4 +1,5 @@
 import { apiRequest } from './client';
+import { clampServings, normalizeMealType, readServings } from '../utils/recipeFields';
 
 function toNumber(value, fallback = 0) {
   const parsed = Number(value);
@@ -19,6 +20,9 @@ export function normalizeRecipe(recipe) {
     caloriesPerServing: toNumber(recipe.caloriesPerServing),
     imageUrl: String(recipe.imageUrl ?? '').trim(),
     favorite: Boolean(recipe.favorite),
+    mealType: normalizeMealType(recipe.mealType),
+    servings: readServings(recipe.servings),
+    vegetarian: Boolean(recipe.vegetarian),
   };
 }
 
@@ -39,6 +43,9 @@ function toPayload(recipe) {
     caloriesPerServing: toNumber(recipe.caloriesPerServing),
     imageUrl: toImageUrl(recipe.imageUrl),
     favorite: Boolean(recipe.favorite),
+    mealType: normalizeMealType(recipe.mealType),
+    servings: clampServings(recipe.servings),
+    vegetarian: Boolean(recipe.vegetarian),
   };
 }
 

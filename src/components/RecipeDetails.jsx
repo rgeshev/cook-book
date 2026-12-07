@@ -36,6 +36,12 @@ export default function RecipeDetails({
             <RecipeDetailsRow label="Chef" value={recipe.chef} />
             <RecipeDetailsRow label="Prep Time" value={formatDuration(recipe.durationMinutes)} />
             <RecipeDetailsRow label="Cuisine" value={recipe.cuisine} />
+            <RecipeDetailsRow label="Meal" value={recipe.mealType || 'Not set'} />
+            <RecipeDetailsRow
+              label="Servings"
+              value={recipe.servings == null ? '—' : String(recipe.servings)}
+            />
+            <RecipeDetailsRow label="Vegetarian" value={recipe.vegetarian ? 'Yes' : 'No'} />
             <RecipeDetailsRow label="Calories" value={`${recipe.caloriesPerServing} per serving`} />
         </View>
         </ScrollView>
