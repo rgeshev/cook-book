@@ -14,6 +14,7 @@ import Slider from '@react-native-community/slider';
 import { Picker } from '@react-native-picker/picker';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors } from '../theme';
+import RecipePhotoPicker from './RecipePhotoPicker';
 import {
   DEFAULT_SERVINGS,
   MEAL_TYPES,
@@ -36,6 +37,10 @@ const emptyForm = {
   servings: DEFAULT_SERVINGS,
   vegetarian: false,
 };
+
+function isRemoteImageUrl(value) {
+  return /^https?:\/\//i.test(String(value ?? '').trim());
+}
 
 const inputProps = {
   mode: 'outlined',
@@ -247,15 +252,26 @@ export default function RecipeForm({ heading, initialRecipe, onSubmit }) {
             />
           </View>
 
+          <RecipePhotoPicker
+            imageUrl={form.imageUrl}
+            onChange={(value) => updateField('imageUrl', value)}
+          />
+
           <TextInput
             {...inputProps}
             label="Image URL"
-            value={form.imageUrl}
+            value={isRemoteImageUrl(form.imageUrl) ? form.imageUrl : ''}
             onChangeText={(value) => updateField('imageUrl', value)}
+            placeholder={
+              form.imageUrl && !isRemoteImageUrl(form.imageUrl)
+                ? 'Photo selected from your device'
+                : 'https://'
+            }
             style={styles.input}
             autoCapitalize="none"
             autoCorrect={false}
           />
+          <Text style={styles.hint}>Or paste an image link.</Text>
 
           {error ? <Text style={styles.error}>{error}</Text> : null}
 

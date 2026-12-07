@@ -27,7 +27,15 @@
     "plugins": [
       "expo-router",
       "expo-font",
-      "expo-secure-store"
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Cook Book uses your photos so you can add a picture to a recipe.",
+          "cameraPermission": "Cook Book uses your camera so you can photograph a recipe.",
+          "microphonePermission": false
+        }
+      ]
     ]
   }
 }
