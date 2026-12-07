@@ -2,7 +2,7 @@
 
 SoftUni React Native exam project. A mobile cookbook for browsing, saving, and editing recipes.
 
-**APK:** paste the download link here before you submit.
+**APK:** https://expo.dev/artifacts/eas/gFCKUHTrcBxi7Os2hobZSS4d_y-c_FUrZ_xjN-Q8DL8.apk
 
 Public repository: https://github.com/rgeshev/cook-book
 
